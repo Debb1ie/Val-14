@@ -1,0 +1,599 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For April 🌷</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500;600&family=Montserrat:wght@300;400;500&display=swap');
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        :root {
+            --tulip-pink: #f4a4b0;
+            --soft-cream: #fdf8f3;
+            --earth-brown: #8b7355;
+            --taurus-green: #9db89d;
+            --deep-rose: #d4848f;
+            --gold: #d4af37;
+        }
+        
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background: linear-gradient(135deg, #fdf8f3 0%, #f9ebe0 100%);
+            color: #4a4a4a;
+            overflow-x: hidden;
+        }
+        
+        /* Floating Petals Animation */
+        .petal {
+            position: fixed;
+            width: 15px;
+            height: 15px;
+            background: var(--tulip-pink);
+            opacity: 0.6;
+            border-radius: 50% 0 50% 0;
+            animation: fall linear infinite;
+            pointer-events: none;
+            z-index: 1;
+        }
+        
+        @keyframes fall {
+            0% {
+                transform: translateY(-100px) rotate(0deg);
+                opacity: 0.8;
+            }
+            100% {
+                transform: translateY(100vh) rotate(360deg);
+                opacity: 0;
+            }
+        }
+        
+        /* Hero Section */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 2rem;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .constellation {
+            position: absolute;
+            top: 10%;
+            right: 10%;
+            width: 200px;
+            height: 200px;
+            opacity: 0.15;
+        }
+        
+        .taurus-symbol {
+            font-size: 120px;
+            opacity: 0.1;
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            color: var(--earth-brown);
+        }
+        
+        h1 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: clamp(3rem, 8vw, 6rem);
+            font-weight: 300;
+            color: var(--deep-rose);
+            margin-bottom: 1rem;
+            position: relative;
+            z-index: 2;
+            letter-spacing: 0.02em;
+        }
+        
+        .subtitle {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: clamp(1.2rem, 3vw, 2rem);
+            color: var(--earth-brown);
+            margin-bottom: 3rem;
+            font-weight: 400;
+            position: relative;
+            z-index: 2;
+        }
+        
+        .heart-line {
+            width: 60px;
+            height: 2px;
+            background: var(--tulip-pink);
+            margin: 2rem auto;
+            position: relative;
+        }
+        
+        .heart-line::before {
+            content: '♥';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background: var(--soft-cream);
+            padding: 0 10px;
+            color: var(--tulip-pink);
+        }
+        
+        /* Tulip Garden Section */
+        .tulip-garden {
+            padding: 5rem 2rem;
+            background: linear-gradient(to bottom, transparent, rgba(157, 184, 157, 0.1), transparent);
+            position: relative;
+        }
+        
+        .section-title {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: clamp(2.5rem, 5vw, 4rem);
+            text-align: center;
+            color: var(--earth-brown);
+            margin-bottom: 3rem;
+            font-weight: 400;
+        }
+        
+        .tulip-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+        
+        .tulip-card {
+            background: rgba(255, 255, 255, 0.6);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 2rem;
+            text-align: center;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            border: 1px solid rgba(244, 164, 176, 0.2);
+        }
+        
+        .tulip-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(212, 132, 143, 0.2);
+        }
+        
+        .tulip-icon {
+            font-size: 4rem;
+            margin-bottom: 1rem;
+        }
+        
+        .tulip-card h3 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.8rem;
+            color: var(--deep-rose);
+            margin-bottom: 0.5rem;
+        }
+        
+        .tulip-card p {
+            color: var(--earth-brown);
+            line-height: 1.6;
+            font-size: 0.95rem;
+        }
+        
+        /* Taurus Traits Section */
+        .taurus-section {
+            padding: 5rem 2rem;
+            background: linear-gradient(135deg, rgba(157, 184, 157, 0.1) 0%, rgba(244, 164, 176, 0.1) 100%);
+        }
+        
+        .traits-container {
+            max-width: 900px;
+            margin: 0 auto;
+            background: rgba(255, 255, 255, 0.5);
+            backdrop-filter: blur(10px);
+            border-radius: 30px;
+            padding: 3rem;
+            border: 2px solid rgba(212, 175, 55, 0.3);
+        }
+        
+        .trait-item {
+            display: flex;
+            align-items: center;
+            margin-bottom: 2rem;
+            padding: 1.5rem;
+            background: rgba(255, 255, 255, 0.6);
+            border-radius: 15px;
+            transition: transform 0.3s ease;
+        }
+        
+        .trait-item:hover {
+            transform: translateX(10px);
+        }
+        
+        .trait-icon {
+            font-size: 2.5rem;
+            margin-right: 1.5rem;
+            min-width: 60px;
+            text-align: center;
+        }
+        
+        .trait-content h4 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.5rem;
+            color: var(--earth-brown);
+            margin-bottom: 0.5rem;
+        }
+        
+        .trait-content p {
+            color: #666;
+            line-height: 1.5;
+        }
+        
+        /* Photo Booth Section */
+        .photo-booth {
+            padding: 5rem 2rem;
+            background: var(--soft-cream);
+        }
+        
+        .booth-container {
+            max-width: 1000px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 30px;
+            padding: 3rem;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.1);
+            border: 3px solid var(--tulip-pink);
+        }
+        
+        .photo-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.5rem;
+            margin-top: 2rem;
+        }
+        
+        .photo-frame {
+            aspect-ratio: 3/4;
+            background: linear-gradient(135deg, rgba(244, 164, 176, 0.2), rgba(157, 184, 157, 0.2));
+            border-radius: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 3px dashed var(--tulip-pink);
+            position: relative;
+            overflow: hidden;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .photo-frame:hover {
+            transform: scale(1.05);
+            border-style: solid;
+        }
+        
+        .photo-placeholder {
+            text-align: center;
+            color: var(--earth-brown);
+            padding: 1rem;
+        }
+        
+        .photo-placeholder i {
+            font-size: 3rem;
+            display: block;
+            margin-bottom: 0.5rem;
+            opacity: 0.5;
+        }
+        
+        .upload-input {
+            display: none;
+        }
+        
+        .uploaded-photo {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        
+        /* Love Letter Section */
+        .love-letter {
+            padding: 5rem 2rem;
+            background: linear-gradient(to bottom, var(--soft-cream), #f9ebe0);
+        }
+        
+        .letter-container {
+            max-width: 700px;
+            margin: 0 auto;
+            background: white;
+            padding: 4rem;
+            border-radius: 10px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
+            position: relative;
+        }
+        
+        .letter-container::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 20px;
+            background: repeating-linear-gradient(
+                90deg,
+                var(--tulip-pink),
+                var(--tulip-pink) 10px,
+                white 10px,
+                white 20px
+            );
+        }
+        
+        .letter-text {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.3rem;
+            line-height: 2;
+            color: var(--earth-brown);
+            text-align: center;
+        }
+        
+        .signature {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 2rem;
+            text-align: right;
+            margin-top: 2rem;
+            color: var(--deep-rose);
+            font-style: italic;
+        }
+        
+        /* Footer */
+        footer {
+            padding: 3rem 2rem;
+            text-align: center;
+            background: var(--earth-brown);
+            color: var(--soft-cream);
+        }
+        
+        footer p {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.2rem;
+        }
+        
+        /* Responsive */
+        @media (max-width: 768px) {
+            .traits-container {
+                padding: 2rem 1.5rem;
+            }
+            
+            .booth-container {
+                padding: 2rem 1.5rem;
+            }
+            
+            .letter-container {
+                padding: 3rem 2rem;
+            }
+            
+            .photo-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Floating Petals -->
+    <div id="petals"></div>
+    
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="taurus-symbol">♉</div>
+        <h1>April Laude</h1>
+        <div class="heart-line"></div>
+        <p class="subtitle">My Taurus Queen, My Valentine</p>
+        <div style="font-size: 3rem; animation: pulse 2s infinite;">🌷</div>
+    </section>
+    
+    <!-- Tulip Garden -->
+    <section class="tulip-garden">
+        <h2 class="section-title">A Garden of Reasons Why I Love You</h2>
+        <div class="tulip-grid">
+            <div class="tulip-card">
+                <div class="tulip-icon">🌷</div>
+                <h3>Your Strength</h3>
+                <p>Like a Taurus, you stand firm and grounded, your determination inspires me every single day.</p>
+            </div>
+            <div class="tulip-card">
+                <div class="tulip-icon">🌸</div>
+                <h3>Your Beauty</h3>
+                <p>Just like tulips in spring, you bring color and joy to every moment we share together.</p>
+            </div>
+            <div class="tulip-card">
+                <div class="tulip-icon">💝</div>
+                <h3>Your Heart</h3>
+                <p>Your loyalty and warmth make me feel like the luckiest person in the universe.</p>
+            </div>
+            <div class="tulip-card">
+                <div class="tulip-icon">✨</div>
+                <h3>Your Spirit</h3>
+                <p>You bloom wherever you're planted, turning ordinary days into extraordinary memories.</p>
+            </div>
+            <div class="tulip-card">
+                <div class="tulip-icon">🌹</div>
+                <h3>Your Love</h3>
+                <p>Like a garden that needs tending, our love grows more beautiful with each passing day.</p>
+            </div>
+            <div class="tulip-card">
+                <div class="tulip-icon">💫</div>
+                <h3>Your Smile</h3>
+                <p>It brightens my world like the first bloom of spring after a long winter.</p>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Taurus Traits -->
+    <section class="taurus-section">
+        <h2 class="section-title">The Taurus in You</h2>
+        <div class="traits-container">
+            <div class="trait-item">
+                <div class="trait-icon">♉</div>
+                <div class="trait-content">
+                    <h4>Steadfast & Loyal</h4>
+                    <p>Your unwavering loyalty and dependability make you the rock I can always count on.</p>
+                </div>
+            </div>
+            <div class="trait-item">
+                <div class="trait-icon">🌿</div>
+                <div class="trait-content">
+                    <h4>Grounded & Practical</h4>
+                    <p>You keep us both rooted while reaching for the stars, balancing dreams with reality.</p>
+                </div>
+            </div>
+            <div class="trait-item">
+                <div class="trait-icon">🌺</div>
+                <div class="trait-content">
+                    <h4>Lover of Beauty</h4>
+                    <p>Your appreciation for flowers and life's beautiful moments makes every day an adventure.</p>
+                </div>
+            </div>
+            <div class="trait-item">
+                <div class="trait-icon">💪</div>
+                <div class="trait-content">
+                    <h4>Determined & Strong</h4>
+                    <p>When you set your mind to something, nothing can stop you. Your strength amazes me.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Photo Booth -->
+    <section class="photo-booth">
+        <h2 class="section-title">Our Memory Garden 📸</h2>
+        <div class="booth-container">
+            <p style="text-align: center; color: var(--earth-brown); margin-bottom: 1rem; font-size: 1.1rem;">
+                Click on any frame to add our favorite moments together
+            </p>
+            <div class="photo-grid">
+                <div class="photo-frame" onclick="document.getElementById('upload1').click()">
+                    <div class="photo-placeholder">
+                        <i>📷</i>
+                        <p>Add Photo</p>
+                    </div>
+                    <input type="file" id="upload1" class="upload-input" accept="image/*" onchange="loadPhoto(this, 0)">
+                </div>
+                <div class="photo-frame" onclick="document.getElementById('upload2').click()">
+                    <div class="photo-placeholder">
+                        <i>📷</i>
+                        <p>Add Photo</p>
+                    </div>
+                    <input type="file" id="upload2" class="upload-input" accept="image/*" onchange="loadPhoto(this, 1)">
+                </div>
+                <div class="photo-frame" onclick="document.getElementById('upload3').click()">
+                    <div class="photo-placeholder">
+                        <i>📷</i>
+                        <p>Add Photo</p>
+                    </div>
+                    <input type="file" id="upload3" class="upload-input" accept="image/*" onchange="loadPhoto(this, 2)">
+                </div>
+                <div class="photo-frame" onclick="document.getElementById('upload4').click()">
+                    <div class="photo-placeholder">
+                        <i>📷</i>
+                        <p>Add Photo</p>
+                    </div>
+                    <input type="file" id="upload4" class="upload-input" accept="image/*" onchange="loadPhoto(this, 3)">
+                </div>
+                <div class="photo-frame" onclick="document.getElementById('upload5').click()">
+                    <div class="photo-placeholder">
+                        <i>📷</i>
+                        <p>Add Photo</p>
+                    </div>
+                    <input type="file" id="upload5" class="upload-input" accept="image/*" onchange="loadPhoto(this, 4)">
+                </div>
+                <div class="photo-frame" onclick="document.getElementById('upload6').click()">
+                    <div class="photo-placeholder">
+                        <i>📷</i>
+                        <p>Add Photo</p>
+                    </div>
+                    <input type="file" id="upload6" class="upload-input" accept="image/*" onchange="loadPhoto(this, 5)">
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Love Letter -->
+    <section class="love-letter">
+        <h2 class="section-title">A Note for You</h2>
+        <div class="letter-container">
+            <p class="letter-text">
+                Dear April,<br><br>
+                Like tulips that return each spring, my love for you grows stronger with every season. 
+                You are my grounding force, my beautiful Taurus, steadfast and true. 
+                In a world that constantly changes, you are my constant, my garden of peace.
+                <br><br>
+                This Valentine's Day, I want you to know that loving you is the easiest and 
+                most natural thing I've ever done. You are my forever bloom.
+                <br><br>
+                Happy Valentine's Day, my love. 🌷
+            </p>
+            <p class="signature">Forever Yours ♥</p>
+        </div>
+    </section>
+    
+    <!-- Footer -->
+    <footer>
+        <p>Made with ♥ for April Laude | Valentine's Day 2025</p>
+        <p style="margin-top: 1rem; opacity: 0.8;">♉ Born under the sign of beauty and strength 🌷</p>
+    </footer>
+    
+    <script>
+        // Create floating petals
+        function createPetals() {
+            const petalsContainer = document.getElementById('petals');
+            for (let i = 0; i < 20; i++) {
+                const petal = document.createElement('div');
+                petal.className = 'petal';
+                petal.style.left = Math.random() * 100 + '%';
+                petal.style.animationDuration = (Math.random() * 5 + 5) + 's';
+                petal.style.animationDelay = Math.random() * 5 + 's';
+                petalsContainer.appendChild(petal);
+            }
+        }
+        
+        createPetals();
+        
+        // Pulse animation for tulip
+        const style = document.createElement('style');
+        style.textContent = `
+            @keyframes pulse {
+                0%, 100% { transform: scale(1); }
+                50% { transform: scale(1.1); }
+            }
+        `;
+        document.head.appendChild(style);
+        
+        // Photo upload functionality
+        function loadPhoto(input, index) {
+            if (input.files && input.files[0]) {
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    const frames = document.querySelectorAll('.photo-frame');
+                    frames[index].innerHTML = `<img src="${e.target.result}" class="uploaded-photo" alt="Our memory">`;
+                    frames[index].onclick = function() {
+                        input.click();
+                    };
+                };
+                reader.readAsDataURL(input.files[0]);
+            }
+        }
+        
+        // Smooth scroll behavior
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth' });
+                }
+            });
+        });
+    </script>
+</body>
+</html>
